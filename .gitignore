@@ -1,0 +1,12 @@
+node_modules
+dist
+*.local
+*.log
+
+# Unused leftover from the previous site owner (their photo) — not to be published
+public/favicon-face.png
+
+# Local helper scripts and their screenshots
+ss.cjs
+ss-*.png
+.*.tmp.*

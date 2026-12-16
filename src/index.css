@@ -1,0 +1,60 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter Tight', sans-serif;
+    background: #ffffff;
+    color: #131415;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  #root {
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+  }
+}
+
+@keyframes cloudFloat1 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  30%       { transform: translate(55px, -14px) scale(1.02); }
+  70%       { transform: translate(30px, 8px) scale(0.98); }
+}
+@keyframes cloudFloat2 {
+  0%, 100% { transform: translate(0px, 0px); }
+  40%       { transform: translate(-65px, 16px); }
+  80%       { transform: translate(-20px, -10px); }
+}
+@keyframes cloudFloat3 {
+  0%, 100% { transform: translate(0px, 0px) scaleX(1); }
+  50%       { transform: translate(42px, -22px) scaleX(1.06); }
+}
+.cloud-1 { animation: cloudFloat1 24s ease-in-out infinite; }
+.cloud-2 { animation: cloudFloat2 32s ease-in-out infinite; }
+.cloud-3 { animation: cloudFloat3 40s ease-in-out infinite; }
+.cloud-4 { animation: cloudFloat1 20s ease-in-out infinite reverse; }
+.cloud-5 { animation: cloudFloat2 28s ease-in-out infinite 4s reverse; }
+
+@keyframes recommendationsScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+/* ── Mobile global overrides ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* Ensure nothing overflows viewport */
+  section, footer { overflow-x: clip; }
+}
+
+/* Paints a section's background across the full viewport width while #root
+   (and the content) stays capped at 1600px. Set --bleed-bg to an image —
+   use linear-gradient(c, c) for a solid color. Outset ink doesn't scroll. */
+.full-bleed { border-image: var(--bleed-bg) fill 0 / / 0 100vmax; }
+
+.recs-track { animation: recommendationsScroll 50s linear infinite; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
